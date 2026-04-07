@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>향 테스트</title>
+
+<style>
+body{
+margin:0;
+font-family:-apple-system, BlinkMacSystemFont;
+background:linear-gradient(135deg,#fff0f5,#ffd6e7);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+width:100%;
+max-width:420px;
+text-align:center;
+}
+
+.card{
+background:white;
+padding:30px 20px;
+border-radius:25px;
+box-shadow:0 20px 40px rgba(0,0,0,0.1);
+animation:fade 0.5s;
+}
+
+h1{
+font-size:28px;
+margin-bottom:10px;
+}
+
+h2{
+font-size:20px;
+margin-bottom:20px;
+}
+
+button{
+padding:14px;
+border:none;
+border-radius:30px;
+background:linear-gradient(135deg,#ff6fa1,#ff8fb3);
+color:white;
+font-size:16px;
+margin-top:10px;
+width:85%;
+}
+
+.answer{
+background:#fff;
+border:1px solid #f5c6d6;
+color:#333;
+}
+
+.answer:hover{
+background:#ffe4ec;
+transform:scale(1.03);
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="start" class="card">
+<h1>향 테스트</h1>
+<p>30개의 질문으로 당신의 향을 찾아보세요</p>
+<button onclick="startTest()">시작</button>
+</div>
+
+<div id="quiz" class="card" style="display:none;"></div>
+
+<div id="result" class="card" style="display:none;"></div>
+
+</div>
+
+<script>
+
+let current=0;
+
+let score={
+citrus:0,
+floral:0,
+sweet:0,
+woody:0
+};
+
+let questions=[
+"당신의 성격은?",
+"좋아하는 분위기는?",
+"당신의 스타일은?",
+"여행 스타일은?",
+"주말에 하는 일은?",
+"첫인상은?",
+"좋아하는 계절은?",
+"선호하는 색감은?",
+"감정 표현은?",
+"당신의 매력은?",
+"스트레스 해소법은?",
+"좋아하는 장소는?",
+"패션 취향은?",
+"데이트 스타일은?",
+"선호하는 음악은?",
+"친구들이 보는 당신은?",
+"당신의 에너지는?",
+"선호하는 날씨는?",
+"카페 취향은?",
+"휴식 방법은?",
+"기분이 좋을 때는?",
+"자신을 한마디로?",
+"선물 받고 싶은 것은?",
+"좋아하는 향 느낌은?",
+"편안함을 느낄 때는?",
+"당신의 분위기는?",
+"기억에 남는 순간은?",
+"사람들과 있을 때는?",
+"혼자 있을 때는?",
+"당신의 본질은?"
+];
+
+let answers=[
+["밝고 활발하다","citrus"],
+["감성적이다","floral"],
+["귀엽다","sweet"],
+["차분하다","woody"]
+];
+
+function startTest(){
+document.getElementById("start").style.display="none";
+document.getElementById("quiz").style.display="block";
+showQuestion();
+}
+
+function showQuestion(){
+let html="<h2>Q"+(current+1)+". "+questions[current]+"</h2>";
+
+answers.forEach(a=>{
+html+=`<button class="answer" onclick="choose('${a[1]}')">${a[0]}</button>`;
+});
+
+document.getElementById("quiz").innerHTML=html;
+}
+
+function choose(type){
+score[type]++;
+current++;
+
+if(current<questions.length){
+showQuestion();
+}else{
+showResult();
+}
+}
+
+function showResult(){
+
+document.getElementById("quiz").style.display="none";
+document.getElementById("result").style.display="block";
+
+let max="citrus";
+
+for(let k in score){
+if(score[k]>score[max]){
+max=k;
+}
+}
+
+let resultText={
+citrus:"상큼하고 밝은 시트러스 향 🍊",
+floral:"부드럽고 로맨틱한 플로럴 향 🌸",
+sweet:"달콤하고 사랑스러운 향 🍬",
+woody:"차분하고 깊은 우디 향 🌿"
+};
+
+document.getElementById("result").innerHTML=
+`<h1>당신의 향</h1>
+<p>${resultText[max]}</p>
+<button onclick="location.reload()">다시하기</button>`;
+}
+
+</script>
+
+</body>
+</html>
